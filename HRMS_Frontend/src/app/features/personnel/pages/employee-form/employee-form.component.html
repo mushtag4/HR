@@ -1,0 +1,113 @@
+<div class="card p-6">
+    <h2 class="text-3xl font-bold mb-6 text-slate-800">{{ isEditMode ?
+        'تعديل بيانات موظف' : 'إضافة موظف جديد' }}</h2>
+
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+        <p-tabs [value]="activeTab">
+            <p-tablist>
+                <p-tab value="0">البيانات الشخصية</p-tab>
+                <p-tab value="1">بيانات الاتصال</p-tab>
+                <p-tab value="2">البيانات الوظيفية</p-tab>
+                <p-tab value="3">البيانات المالية</p-tab>
+            </p-tablist>
+
+            <p-tabpanels>
+                <!-- Personal Info Tab -->
+                <p-tabpanel value="0">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">الاسم الأول
+                                (بالعربي)</label>
+                            <input pInputText formControlName="firstNameAr"
+                                placeholder="مثلاً: أحمد" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">اسم الأب (بالعربي)</label>
+                            <input pInputText formControlName="secondNameAr"
+                                placeholder="مثلاً: محمد" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">الاسم الثالث
+                                (بالعربي)</label>
+                            <input pInputText formControlName="thirdNameAr"
+                                placeholder="مثلاً: علي" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">الاسم الأخير
+                                (بالعربي)</label>
+                            <input pInputText formControlName="lastNameAr"
+                                placeholder="مثلاً: السعيد" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">تاريخ الميلاد</label>
+                            <p-datepicker formControlName="birthDate"
+                                dateFormat="dd/mm/yy"></p-datepicker>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">رقم الهوية /
+                                الإقامة</label>
+                            <input pInputText formControlName="nationalId" />
+                        </div>
+                    </div>
+                </p-tabpanel>
+
+                <!-- Contact Info Tab -->
+                <p-tabpanel value="1">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">رقم الجوال</label>
+                            <input pInputText formControlName="mobile"
+                                placeholder="05xxxxxxxx" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">البريد الإلكتروني</label>
+                            <input pInputText formControlName="email"
+                                type="email" />
+                        </div>
+                    </div>
+                </p-tabpanel>
+
+                <!-- Job Info Tab -->
+                <p-tabpanel value="2">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">الرقم الوظيفي</label>
+                            <input pInputText
+                                formControlName="employeeNumber" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">تاريخ التعيين</label>
+                            <p-datepicker formControlName="hireDate"
+                                dateFormat="dd/mm/yy"></p-datepicker>
+                        </div>
+                    </div>
+                </p-tabpanel>
+
+                <!-- Financial Tab -->
+                <p-tabpanel value="3">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">الراتب الأساسي</label>
+                            <input pInputText formControlName="basicSalary"
+                                type="number" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-bold">رقم الآيبان (IBAN)</label>
+                            <input pInputText formControlName="iban"
+                                placeholder="SAxxxxxxxxxxxxxxxxxxxxxx" />
+                        </div>
+                    </div>
+                </p-tabpanel>
+            </p-tabpanels>
+        </p-tabs>
+
+        <div class="flex justify-end gap-3 mt-8 border-t pt-6">
+            <button pButton type="button" label="إلغاء"
+                class="p-button-text p-button-secondary"
+                (click)="onCancel()"></button>
+            <button pButton type="submit" label="حفظ البيانات"
+                class="p-button-primary px-6"
+                [disabled]="employeeForm.invalid"></button>
+        </div>
+    </form>
+</div>

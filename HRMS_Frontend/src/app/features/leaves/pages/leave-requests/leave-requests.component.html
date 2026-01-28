@@ -1,0 +1,39 @@
+<div class="card p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-slate-800">طلبات الإجازات</h2>
+        <button pButton label="طلب إجازة جديد" icon="pi pi-plus"
+            class="p-button-primary px-6"></button>
+    </div>
+
+    <p-table [value]="requests" [paginator]="true" [rows]="10"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>اسم الموظف</th>
+                <th>نوع الإجازة</th>
+                <th>من تاريخ</th>
+                <th>إلى تاريخ</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-request>
+            <tr>
+                <td>{{request.employeeName}}</td>
+                <td>{{getLeaveTypeLabel(request.leaveType)}}</td>
+                <td>{{request.startDate}}</td>
+                <td>{{request.endDate}}</td>
+                <td>
+                    <p-tag [value]="getStatusLabel(request.status)"
+                        [severity]="getStatusSeverity(request.status)"></p-tag>
+                </td>
+                <td>
+                    <button pButton icon="pi pi-check"
+                        class="p-button-rounded p-button-text p-button-success"></button>
+                    <button pButton icon="pi pi-times"
+                        class="p-button-rounded p-button-text p-button-danger"></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

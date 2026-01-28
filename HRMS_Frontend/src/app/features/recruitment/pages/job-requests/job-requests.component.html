@@ -1,0 +1,38 @@
+<div class="card p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-slate-800">طلبات الاحتياج
+            الوظيفي</h2>
+        <button pButton label="طلب جديد" icon="pi pi-plus"
+            class="p-button-primary px-6"></button>
+    </div>
+
+    <p-table [value]="requests" [paginator]="true" [rows]="10"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>الإدارة الطالبة</th>
+                <th>المسمى الوظيفي</th>
+                <th>العدد المطلوب</th>
+                <th>الأولوية</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-request>
+            <tr>
+                <td>{{request.department}}</td>
+                <td>{{request.jobTitle}}</td>
+                <td>{{request.count}}</td>
+                <td>
+                    <p-tag [value]="getPriorityLabel(request.priority)"
+                        [severity]="getPrioritySeverity(request.priority)"></p-tag>
+                </td>
+                <td>{{getStatusLabel(request.status)}}</td>
+                <td>
+                    <button pButton icon="pi pi-eye"
+                        class="p-button-rounded p-button-text"></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

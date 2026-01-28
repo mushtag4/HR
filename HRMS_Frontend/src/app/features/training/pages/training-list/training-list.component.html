@@ -1,0 +1,39 @@
+<div class="card p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-slate-800">إدارة البرامج
+            التدريبية</h2>
+        <button pButton label="دورة جديدة" icon="pi pi-plus"
+            class="p-button-primary px-6"></button>
+    </div>
+
+    <p-table [value]="courses" [paginator]="true" [rows]="10"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>اسم الدورة</th>
+                <th>الجهة المنظمة</th>
+                <th>التاريخ</th>
+                <th>عدد المتدربين</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-course>
+            <tr>
+                <td>{{course.title}}</td>
+                <td>{{course.provider}}</td>
+                <td>{{course.date}}</td>
+                <td>{{course.employeesCount}}</td>
+                <td>
+                    <p-tag [value]="getStatusLabel(course.status)"
+                        [severity]="getStatusSeverity(course.status)"></p-tag>
+                </td>
+                <td>
+                    <button pButton icon="pi pi-users"
+                        class="p-button-rounded p-button-text"
+                        label="المرشحين"></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

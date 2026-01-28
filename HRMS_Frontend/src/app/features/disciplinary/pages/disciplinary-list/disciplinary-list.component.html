@@ -1,0 +1,37 @@
+<div class="card p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-slate-800">الإجراءات التأديبية</h2>
+        <button pButton label="تسجيل إجراء جديد" icon="pi pi-plus"
+            class="p-button-danger px-6"></button>
+    </div>
+
+    <p-table [value]="actions" [paginator]="true" [rows]="10"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>اسم الموظف</th>
+                <th>نوع الإجراء</th>
+                <th>التاريخ</th>
+                <th>السبب</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-action>
+            <tr>
+                <td>{{action.employeeName}}</td>
+                <td>{{getTypeLabel(action.type)}}</td>
+                <td>{{action.date}}</td>
+                <td>{{action.reason}}</td>
+                <td>
+                    <p-tag [value]="getStatusLabel(action.status)"
+                        [severity]="getStatusSeverity(action.status)"></p-tag>
+                </td>
+                <td>
+                    <button pButton icon="pi pi-eye"
+                        class="p-button-rounded p-button-text"></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

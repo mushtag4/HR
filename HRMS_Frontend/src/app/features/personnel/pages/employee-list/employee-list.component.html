@@ -1,0 +1,45 @@
+<div class="card p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-slate-800">قائمة الموظفين</h2>
+        <button pButton label="إضافة موظف جديد" icon="pi pi-plus"
+            class="p-button-primary px-6" (click)="addEmployee()"></button>
+    </div>
+
+    <p-table [value]="employees" [loading]="loading" [paginator]="true"
+        [rows]="10"
+        responsiveLayout="scroll" class="w-full">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>الرقم الوظيفي</th>
+                <th>الاسم الكامل</th>
+                <th>الإدارة</th>
+                <th>الوظيفة</th>
+                <th>رقم الهاتف</th>
+                <th>الإجراءات</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-employee>
+            <tr>
+                <td>{{employee.employeeNumber}}</td>
+                <td>{{employee.firstNameAr}} {{employee.lastNameAr}}</td>
+                <td>{{employee.departmentName}}</td>
+                <td>{{employee.jobTitle}}</td>
+                <td>{{employee.mobile}}</td>
+                <td>
+                    <button pButton icon="pi pi-pencil"
+                        class="p-button-rounded p-button-text"
+                        (click)="editEmployee(employee.employeeId)"></button>
+                    <button pButton icon="pi pi-trash"
+                        class="p-button-rounded p-button-text p-button-danger"
+                        (click)="deleteEmployee(employee.employeeId)"></button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="6" class="text-center p-4">لا يوجد موظفين
+                    حالياً</td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

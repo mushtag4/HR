@@ -1,0 +1,28 @@
+<div class="card p-6">
+    <h2 class="text-3xl font-bold mb-6 text-slate-800">سجل الحضور والانصراف</h2>
+
+    <p-table [value]="attendanceData" [paginator]="true" [rows]="10"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>اسم الموظف</th>
+                <th>التاريخ</th>
+                <th>وقت الحضور</th>
+                <th>وقت الانصراف</th>
+                <th>الحالة</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-record>
+            <tr>
+                <td>{{record.employeeName}}</td>
+                <td>{{record.date}}</td>
+                <td>{{record.clockIn}}</td>
+                <td>{{record.clockOut}}</td>
+                <td>
+                    <p-tag [value]="getStatusLabel(record.status)"
+                        [severity]="getStatusSeverity(record.status)"></p-tag>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

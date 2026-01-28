@@ -1,0 +1,28 @@
+<div class="card p-6">
+    <h2 class="text-3xl font-bold mb-6 text-slate-800">إدارة العقود</h2>
+
+    <p-table [value]="contracts" [paginator]="true" [rows]="10"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>اسم الموظف</th>
+                <th>نوع العقد</th>
+                <th>تاريخ البدء</th>
+                <th>تاريخ الانتهاء</th>
+                <th>الحالة</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-contract>
+            <tr>
+                <td>{{contract.employeeName}}</td>
+                <td>{{contract.contractType}}</td>
+                <td>{{contract.startDate}}</td>
+                <td>{{contract.endDate}}</td>
+                <td>
+                    <p-tag [value]="getStatusLabel(contract.status)"
+                        [severity]="getStatusSeverity(contract.status)"></p-tag>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>

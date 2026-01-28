@@ -1,0 +1,40 @@
+<div class="card p-6">
+    <h2 class="text-3xl font-bold mb-6 text-slate-800">تقييم الأداء</h2>
+
+    <p-table [value]="evaluations" [paginator]="true" [rows]="10"
+        responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>اسم الموظف</th>
+                <th>الفترة</th>
+                <th>الدرجة</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-eval>
+            <tr>
+                <td>{{eval.employeeName}}</td>
+                <td>{{eval.period}}</td>
+                <td>
+                    <div class="flex items-center gap-2"
+                        *ngIf="eval.score !== null">
+                        <p-progressbar [value]="eval.score" [showValue]="true"
+                            class="w-full"></p-progressbar>
+                    </div>
+                    <span *ngIf="eval.score === null"
+                        class="text-slate-400">--</span>
+                </td>
+                <td>
+                    <p-tag [value]="getStatusLabel(eval.status)"
+                        [severity]="getStatusSeverity(eval.status)"></p-tag>
+                </td>
+                <td>
+                    <button pButton icon="pi pi-file-edit"
+                        class="p-button-rounded p-button-text"
+                        label="تقييم"></button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
